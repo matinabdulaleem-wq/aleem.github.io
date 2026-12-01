@@ -207,7 +207,10 @@
       $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
     }
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setMenu(false);
+      if (e.key !== "Escape" || !menu) return;
+      var wasOpen = menu.classList.contains("is-open");
+      setMenu(false);
+      if (wasOpen && menuBtn) menuBtn.focus();
     });
   }
 
