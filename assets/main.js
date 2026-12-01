@@ -106,14 +106,24 @@
 
     store(LANG_KEY, currentLang);
     syncReadout();
+    updateThemeLabel();
   }
 
   /* ------------------------------- Theme ------------------------------- */
+  function updateThemeLabel() {
+    var btn = $("#themeToggle");
+    if (!btn) return;
+    var dict = dictionary(currentLang);
+    var next = root.getAttribute("data-theme") === "light" ? "nav.themeDark" : "nav.themeLight";
+    btn.setAttribute("aria-label", dict[next] || (next === "nav.themeDark" ? "Switch to dark theme" : "Switch to light theme"));
+  }
+
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
     var meta = $('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "light" ? "#f4f0e9" : "#060607");
     store(THEME_KEY, theme);
+    updateThemeLabel();
   }
 
   function initTheme() {
@@ -161,7 +171,10 @@
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           links.forEach(function (a) {
-            a.classList.toggle("is-active", a.getAttribute("href") === "#" + entry.target.id);
+            var active = a.getAttribute("href") === "#" + entry.target.id;
+            a.classList.toggle("is-active", active);
+            if (active) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
           });
         });
       }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
@@ -378,14 +391,26 @@
       frame = window.requestAnimationFrame(tick);
     }
 
+    var onScreen = true;
+
     function start() {
       window.cancelAnimationFrame(frame);
       paint();
-      if (!reduceMotion) frame = window.requestAnimationFrame(tick);
+      if (!reduceMotion && onScreen && !document.hidden) frame = window.requestAnimationFrame(tick);
     }
 
     build();
     start();
+
+    // Stop painting once the hero scrolls away — nothing to see, no wasted frames.
+    var hero = document.querySelector(".hero");
+    if (hero && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+        if (onScreen) start();
+        else window.cancelAnimationFrame(frame);
+      }, { threshold: 0.01 }).observe(hero);
+    }
 
     window.addEventListener("resize", function () {
       window.clearTimeout(resizeTimer);
