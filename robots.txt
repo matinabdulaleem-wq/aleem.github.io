@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://matinabdulaleem-wq.github.io/aleem.github.io/sitemap.xml
