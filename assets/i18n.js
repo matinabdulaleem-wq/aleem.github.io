@@ -37,6 +37,7 @@ window.I18N = {
 
     "panel.tag": "Profile",
     "panel.sub": "Front-End Development Specialist",
+    "panel.photoAlt": "Abdul Aleem Matin, portrait in a dark green knit sweater against a warm amber glow",
     "panel.l1": "Base",
     "panel.v1": "Mazar-e-Sharif, Afghanistan",
     "panel.l2": "Focus",
@@ -48,6 +49,8 @@ window.I18N = {
     "panel.foot": "Currently building at Amu Tech Solutions Ltd.",
 
     "about.label": "About",
+    "about.photoAlt": "Abdul Aleem Matin in a black hoodie, framed by a neon orange ring",
+    "about.photoLabel": "Studio portrait",
     "about.h": "A developer shaped by <em>curiosity</em> and the craft of the modern web.",
     "about.p1": "I am Abdul Aleem Matin, a front-end development specialist based in Mazar-e-Sharif, Afghanistan. I work at Amu Tech Solutions Ltd., where I build and maintain websites that are fast, accessible and considered down to the smallest detail.",
     "about.p2": "My foundation is HTML, CSS and JavaScript — the materials of every interface I create — extended with PHP, Python, MySQL and WordPress when a project needs more. I am equally drawn to artificial intelligence and the way it is reshaping how we design, write and ship software.",
@@ -162,6 +165,7 @@ window.I18N = {
 
     "panel.tag": "پروفایل",
     "panel.sub": "متخصص توسعهٔ فرانت‌اند",
+    "panel.photoAlt": "عبدالعلیم متین، پرتره با پلیور بافت سبز تیره در برابر نور کهربایی گرم",
     "panel.l1": "پایگاه",
     "panel.v1": "مزار شریف، افغانستان",
     "panel.l2": "تمرکز",
@@ -173,6 +177,8 @@ window.I18N = {
     "panel.foot": "در حال ساختن در Amu Tech Solutions Ltd.",
 
     "about.label": "دربارهٔ من",
+    "about.photoAlt": "عبدالعلیم متین با هودی مشکی، در قاب حلقهٔ نئون نارنجی",
+    "about.photoLabel": "پرترهٔ استودیویی",
     "about.h": "توسعه‌دهنده‌ای که با <em>کنجکاوی</em> و هنر وب مدرن شکل گرفته است.",
     "about.p1": "من عبدالعلیم متین هستم، متخصص توسعهٔ فرانت‌اند در مزار شریف، افغانستان. در Amu Tech Solutions Ltd. کار می‌کنم؛ جایی که وب‌سایت‌هایی سریع، قابل‌دسترس و سنجیده تا کوچک‌ترین جزئیات می‌سازم و نگهداری می‌کنم.",
     "about.p2": "بنیاد کار من HTML، CSS و JavaScript است — مصالح هر رابط کاربری که می‌سازم — و در صورت نیاز با PHP، Python، MySQL و WordPress گسترش می‌یابد. هوش مصنوعی و تأثیر آن بر طراحی، نوشتن و ساخت نرم‌افزار نیز به همان اندازه برایم جذاب است.",
