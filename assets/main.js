@@ -23,6 +23,9 @@
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var currentLang = document.documentElement.lang === "fa" ? "fa" : "en";
+  /* fa.html pins its own language so the URL and the content always agree */
+  var forcedLang = root.getAttribute("data-force-lang") || "";
+  if (forcedLang) currentLang = forcedLang;
 
   var $ = function (sel, scope) { return (scope || document).querySelector(sel); };
   var $$ = function (sel, scope) {
@@ -104,7 +107,7 @@
       menuBtn.setAttribute("aria-label", dict[open ? "nav.close" : "nav.menu"] || "");
     }
 
-    store(LANG_KEY, currentLang);
+    if (!forcedLang) store(LANG_KEY, currentLang);
     syncReadout();
     updateThemeLabel();
   }
@@ -465,7 +468,12 @@
 
     $$("[data-lang]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        applyLanguage(btn.getAttribute("data-lang"));
+        var next = btn.getAttribute("data-lang");
+        if (forcedLang && next !== forcedLang) {
+          location.href = next === "fa" ? "fa.html" : "./";
+          return;
+        }
+        applyLanguage(next);
       });
     });
 
